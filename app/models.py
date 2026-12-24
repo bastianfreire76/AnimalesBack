@@ -1,0 +1,18 @@
+from datetime import date
+from enum import Enum
+from sqlmodel import SQLModel, Field
+
+class Sexo(str, Enum):
+    MACHO = "MACHO"
+    HEMBRA = "HEMBRA"
+
+class Animal(SQLModel, table=True):
+    """Animal publicado para adopción"""
+    id: int | None = Field(default=None, primary_key=True)
+    nombre: str = Field(max_length=20)
+    descripcion: str | None = Field(default=None, max_length=500)
+    especie: str = Field(max_length=30)
+    raza: str | None = Field(default=None, max_length=50)
+    sexo: Sexo
+    fecha_nacimiento: date | None = None
+    disponible: bool = True
