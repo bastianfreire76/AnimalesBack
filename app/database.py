@@ -1,5 +1,9 @@
-from sqlmodel import create_engine
+from sqlmodel import create_engine, Session
 
+
+def get_session():
+    with Session(engine) as session:
+        yield session
 
 #URL de la base de datos (cambiar al futuro), donde está la base?
 DATABASE_URL = "sqlite:///adopcion.db"
