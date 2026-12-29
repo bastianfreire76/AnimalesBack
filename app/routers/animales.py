@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
 
 from app.database import get_session
@@ -16,6 +16,12 @@ def crear_animal(datos: AnimalCrear, session: Session = Depends(get_session)):
     return animal
 
 @router.get("",response_model = list[AnimalPublico], status_code = 200)
-async def obtener_animales (session: Session = Depends(get_session)):
-
+def obtener_animales (session: Session = Depends(get_session)):
     return list(session.exec(select(Animal)).all())
+
+@router.get("/{id}",response_model=AnimalPublico)
+def obtener_animal_por_id(id: int ,session: Session = Depends(get_session)):
+    animal = session.get(Animal, id)
+    if not animal:
+        raise HTTPException(status_code=404, detail="El animal no se ha encontrado")
+    return animal
