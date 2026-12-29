@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends
-from sqlmodel import Session
+from sqlmodel import Session, select
 
 from app.database import get_session
 from app.models.animal import Animal
@@ -14,3 +14,8 @@ def crear_animal(datos: AnimalCrear, session: Session = Depends(get_session)):
     session.commit()                       # lo guarda
     session.refresh(animal)                # recarga los datos, con su id
     return animal
+
+@router.get("",response_model = list[AnimalPublico], status_code = 200)
+async def obtener_animales (session: Session = Depends(get_session)):
+
+    return list(session.exec(select(Animal)).all())
