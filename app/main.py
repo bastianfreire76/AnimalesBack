@@ -5,12 +5,9 @@ from app.routers import animales
 from app.models import animal
 from app.database import engine
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    SQLModel.metadata.create_all(engine)
-    yield
 
-app = FastAPI(title="Adopción API", lifespan=lifespan)
+
+app = FastAPI(title="Adopción API")
 
 app.include_router(animales.router)
 

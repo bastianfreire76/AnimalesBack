@@ -5,6 +5,7 @@ from app.models.animal import Sexo
 class AnimalBase(SQLModel):
     nombre: str = Field(min_length = 1,max_length=20)
     descripcion: str | None = Field(default=None, max_length=500)
+    tamano: str | None = Field(min_length=1,max_length=10)
     especie: str = Field(min_length = 1,max_length=30)
     raza: str | None = Field(default=None, max_length=50)
     sexo: Sexo
