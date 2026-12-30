@@ -2,9 +2,11 @@ FROM python:3.14.7
 
 WORKDIR /app
 
-COPY . .
+
 
 RUN pip install --no-cache-dir --upgrade -r requirements.txt
+
+COPY . .
 
 EXPOSE 8000
 
