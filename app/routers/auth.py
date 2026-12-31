@@ -51,7 +51,11 @@ async def callback(request: Request, session: Session = Depends(get_session)):
     request.session["usuario_id"] = usuario.id
     
 
-    return RedirectResponse(url="/auth/yo")
+    return RedirectResponse(url=os.getenv("FRONTEND_URL", "http://localhost:5173"))
+
+@router.post("/logout", status_code=204)
+def logout(request: Request):
+    request.session.clear()
 
 @router.get("/yo", response_model=UsuarioPerfil)
 def info_usuario(usuario: Usuario = Depends(get_usuario_actual)):
