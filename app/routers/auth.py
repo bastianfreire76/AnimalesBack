@@ -6,6 +6,7 @@ from app.database import get_session
 from app.models.usuario import Usuario
 from fastapi.responses import RedirectResponse
 from app.dependencias import get_usuario_actual
+from app.schemas.usuario import UsuarioPerfil
 
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -52,6 +53,6 @@ async def callback(request: Request, session: Session = Depends(get_session)):
 
     return RedirectResponse(url="/auth/yo")
 
-@router.get("/yo")
+@router.get("/yo", response_model=UsuarioPerfil)
 def info_usuario(usuario: Usuario = Depends(get_usuario_actual)):
     return usuario

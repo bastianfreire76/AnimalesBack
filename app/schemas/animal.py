@@ -17,4 +17,4 @@ class AnimalCrear(AnimalBase):
 class AnimalPublico(AnimalBase):
     id: int
     disponible: bool
-    id_publicador: int | None
+    id_publicador: int
