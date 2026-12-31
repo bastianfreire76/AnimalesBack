@@ -4,6 +4,8 @@ from fastapi import APIRouter, Request, Depends
 from sqlmodel import Session, select
 from app.database import get_session
 from app.models.usuario import Usuario
+from fastapi.responses import RedirectResponse
+from app.dependencias import get_usuario_actual
 
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -45,4 +47,11 @@ async def callback(request: Request, session: Session = Depends(get_session)):
         session.commit()
         session.refresh(usuario)
 
-    return {"mensaje": f"Hola, {usuario.nombre}"}
+    request.session["usuario_id"] = usuario.id
+    
+
+    return RedirectResponse(url="/auth/yo")
+
+@router.get("/yo")
+def info_usuario(usuario: Usuario = Depends(get_usuario_actual)):
+    return usuario
