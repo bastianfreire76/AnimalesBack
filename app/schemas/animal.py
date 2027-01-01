@@ -11,10 +11,12 @@ class AnimalBase(SQLModel):
     sexo: Sexo
     fecha_nacimiento: date | None = None
 
-class AnimalCrear(AnimalBase):  
+class AnimalCrear(AnimalBase):  # Lo que recibe la API
     pass
 
-class AnimalPublico(AnimalBase):
+class AnimalPublico(AnimalBase): # Lo que manda la API 
     id: int
     disponible: bool
     id_publicador: int
+
+
