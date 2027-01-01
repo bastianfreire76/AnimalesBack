@@ -5,7 +5,7 @@ from app.database import get_session
 from app.models.animal import Animal
 from app.models.usuario import Usuario
 from app.dependencias import get_usuario_actual
-from app.schemas.animal import AnimalCrear, AnimalPublico
+from app.schemas.animal import AnimalCrear, AnimalPublico, animalActualizar
 from app.schemas.usuario import ActualizarUsuario, UsuarioPerfil, UsuarioPublico
 
 router = APIRouter(prefix="/animales", tags=["animales"])
@@ -50,8 +50,31 @@ def obtener_animal_por_id(id: int ,session: Session = Depends(get_session)):
     return animal
 
 @router.get("/{animal_id}/contacto",response_model=UsuarioPublico)
-def obtener_contacto_animal(animal_id: int, session: Session = Depends(get_session), usuario: Usuario = Depends(get_usuario_actual)):
+def obtener_contacto_animal(animal_id: int, session: Session = Depends(get_session)):
     animal = session.get(Animal, animal_id)
     if animal is None:
         raise HTTPException(status_code=404,detail="Animal no existe")
     return session.get(Usuario, animal.id_publicador)
+
+@router.patch("/{animal_id}",response_model=AnimalPublico)
+def actualizar_estado_animal(animal_id:int,datos: animalActualizar,session: Session = Depends(get_session), usuario: Usuario = Depends(get_usuario_actual)):
+    
+    animal = session.get(Animal,animal_id)
+    if not animal:
+        raise HTTPException(status_code=404, detail="Animal no encontrado")
+
+    usuario_actual_id = usuario.id
+    usuario_adoptante_id = animal.id_publicador
+
+    if usuario_actual_id != usuario_adoptante_id:
+        raise HTTPException(status_code=403,detail="No puede cambiar el estado un animal que no le pertenece.")
+
+    cambios = datos.model_dump(exclude_unset=True)
+    animal.sqlmodel_update(cambios)
+    session.add(animal)
+    session.commit()
+    session.refresh(animal)
+
+    return animal
+
+

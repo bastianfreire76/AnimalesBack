@@ -19,4 +19,7 @@ class AnimalPublico(AnimalBase): # Lo que manda la API
     disponible: bool
     id_publicador: int
 
+class animalActualizar(SQLModel):
+    disponible: bool = False
+
 
